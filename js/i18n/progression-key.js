@@ -1,0 +1,2 @@
+/* Copyright © 2026 Santi Garcia-Vallvé. SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
+const keyText871={ca:['Escala de referència','Sense tonalitat','No diatònic','Nota de referència'],es:['Escala de referencia','Sin tonalidad','No diatónico','Nota de referencia'],en:['Reference scale','No key','Non-diatonic','Reference note'],fr:['Gamme de référence','Sans tonalité','Non diatonique','Note de référence']};
