@@ -1,6 +1,6 @@
 /* Copyright © 2026 Santi Garcia-Vallvé. SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 const PREFIX='dadi-ruler:'+self.registration.scope+':';
-const CACHE=PREFIX+"a07ea88ea2a75caa";
+const CACHE=PREFIX+"bcc659c865537d37";
 const FILES=[
   "./index.html",
   "./manifest.webmanifest",
@@ -76,6 +76,18 @@ const FILES=[
   "./js/home-art.js",
   "./js/exercises.js",
   "./js/home-intro.js",
+  "./js/i18n/harmonic-analysis.js",
+  "./js/data/harmonic-analysis-examples.js",
+  "./js/help/harmonic-analysis-help.js",
+  "./js/harmonic-analysis-engine.js",
+  "./js/i18n/harmonic-playback.js",
+  "./js/help/harmonic-patterns.js",
+  "./js/harmonic-playback.js",
+  "./js/data/harmonic-help-examples.js",
+  "./js/help/harmonic-lesson-details.js",
+  "./js/help/harmonic-guide.js",
+  "./js/harmonic-analysis.js",
+  "./js/scale-playback-summary.js",
   "./js/pwa.js",
   "./assets/icon-192.png",
   "./assets/icon-512.png",

@@ -7,7 +7,7 @@ html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>\n'+(root
 html=html.replace('<script src="js/pwa.js"></script>', '')
 html=re.sub(r'<script src="([^"]+)"></script>',lambda m:'<script>\n'+(root/m[1]).read_text(encoding='utf-8')+'\n</script>',html)
 html=re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>', '', html)
-(root/'Digital-Dadi-Ruler-v1.0.0-autonom.html').write_text(html,encoding='utf-8')
+(root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').write_text(html,encoding='utf-8')
 # Refresh the PWA precache list and fingerprint whenever a release is built.
 import hashlib,json
 source=(root/'index.html').read_text(encoding='utf-8')

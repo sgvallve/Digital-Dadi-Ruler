@@ -1,25 +1,39 @@
 # Digital Dadi Ruler
 
+<img src="assets/logo-dadi-ruler.png" alt="Dadi Ruler logo" width="180">
+
 **Interactive music theory and harmony for guitar.**
+
+Current release: **v1.1.0**.
 
 **[Launch Digital Dadi Ruler](https://sgvallve.github.io/Digital-Dadi-Ruler/)** · [Download standalone HTML](https://github.com/sgvallve/Digital-Dadi-Ruler/releases/latest) · [Report an issue](https://github.com/sgvallve/Digital-Dadi-Ruler/issues)
 
-Digital Dadi Ruler is an educational resource designed specifically for guitarists, inspired by the *Règle à Dadi* developed by Marcel and Max Dadi. It connects music theory with practical exploration of the guitar fretboard.
+Digital Dadi Ruler is an educational resource designed specifically for guitarists, inspired by the *Règle à Dadi* developed by guitarist Marcel Dadi (1951–1996) and Max Dadi. It connects music theory with practical exploration of the guitar fretboard.
 
 ![The four interactive modules of Digital Dadi Ruler](assets/modules.png)
 
 ## Features
 
-- **Keys, chords and scales:** chord construction and identification, guitar chord diagrams, suggested fingerings, CAGED (standard tuning), triads, inversions, chord equivalences and substitutions, circle of fifths, key signatures, related keys and scale harmonization.
+- **Keys, chords and scales:** chord construction and identification, guitar chord diagrams, suggested fingerings, CAGED (standard tuning), triads, inversions, chord equivalences and substitutions, circle of fifths, key signatures, related keys, colour-coded scale degrees, scale playback and scale harmonization.
 - **Musical intervals:** construction, identification, fretboard patterns and melodic or harmonic playback.
-- **Chord progressions:** create, edit, play, transpose, import and export progressions; explore 35 predefined models, including blues and jazz.
+- **Chord progressions:** create, edit, play, transpose, import and export progressions; explore 35 predefined models, including blues and jazz; analyse degrees, harmonic families, candidate tonal centres, substitutions and reharmonization patterns. A linked harmonic guide covers 32 topics with worked examples, chord notes, reference degrees, chromatic/diatonic classification and audio comparisons.
 - **Interactive exercises:** 54 exercise types with automatically generated questions for music theory, fretboard knowledge and ear training. Configure topics, difficulty and question count, review answers and practise weak areas.
 
 The application supports alternative and custom guitar tunings, left-handed diagrams, light and dark themes, and Catalan, Spanish, English and French. Contextual help explains musical concepts and controls. It works entirely in the browser without external dependencies or persistent storage of user data.
 
+## Harmonic analysis
+
+Analyse chord symbols against a reference key, inspect candidate local tonal centres and recognise common jazz patterns, including incomplete ii–V, secondary dominants, backdoor, tritone and possible minor-third substitutes, minor plagal resolutions, tonic suspensions and Coltrane-type cycles. Explicit slash basses are supported in analysis text. Harmonic families suggest diatonic alternatives; they do not prove that a substitution occurred. Enter a progression, load a teaching example, import TXT/JSON or analyse the current progression without changing it. The analysis is heuristic, not a definitive identification of modulation. Play the analysed progression with tempo, meter, finite repetitions, optional metronome and guitar diagrams; the sounding chord and its analysis row are highlighted together. Transpose the progression and its written slash basses, then restore the original to compare. Imported rhythmic durations are retained unless the meter is changed. Each recognised pattern has contextual help with a musical example. Common diatonic progressions and the twelve-bar blues are also recognised.
+
 ## How to use
 
 Open the [online application](https://sgvallve.github.io/Digital-Dadi-Ruler/), download the standalone HTML from [Releases](https://github.com/sgvallve/Digital-Dadi-Ruler/releases/latest), or open `index.html` in a modern browser, keeping the `css/`, `js/` and `assets/` directories alongside it. Alternatively, generate a standalone HTML file with `python3 build.py` and open that file directly. No internet connection is required to use the application; external reference links require connectivity.
+
+## Privacy and mobile installation
+
+No account is required. The application does not collect personal data or include tracking or analytics. Preferences, exercise results and progressions are not stored persistently. Installation caches application resources for offline use. You can voluntarily export progressions. Your browser and hosting service may handle their own technical data.
+
+Open the online application in Chrome on Android and choose **Install app** from the menu, or use Safari’s Share → Add to Home Screen on iOS. Wait for offline access to be ready before disconnecting.
 
 ## Validation and limitations
 
