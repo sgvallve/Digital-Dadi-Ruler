@@ -12,7 +12,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':320,'height':800})
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.set_content((root/'Digital-Dadi-Ruler-v1.0.0-autonom.html').read_text())
+    page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text())
     result=page.evaluate('''() => {
       const report=[], issues=[], types=new Set();
       const check=(test,msg,q)=>{if(!test&&issues.length<50)issues.push([msg,q.type,q.args,q.answer,q.options])};

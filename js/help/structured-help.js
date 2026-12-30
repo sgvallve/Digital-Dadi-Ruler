@@ -4,10 +4,10 @@ const structuredHelp855={
   "harmony": {
     "ca": [
       "Harmonitzar una escala és construir un acord sobre cadascun dels seus graus utilitzant només notes de l’escala. Aquests acords són diatònics. El grau indica la posició de la fonamental, no necessàriament la funció de l’acord.",
-      "Comença per una nota i pren una nota sí i una no de l’escala: 1–3–5 respecte del grau de partida. En C major, C = C–E–G (4 + 3 semitons), Dm = D–F–A (3 + 4) i Bdim = B–D–F (3 + 3). La qualitat resulta de les distàncies entre notes, no d’una elecció arbitrària.",
+      "Comença per una nota de l’escala i selecciona’n una de cada dues: 1–3–5 respecte del grau de partida. En C major, C = C–E–G (4 + 3 semitons), Dm = D–F–A (3 + 4) i Bdim = B–D–F (3 + 3). La qualitat resulta de les distàncies entre notes, no d’una elecció arbitrària.",
       "Afegeix una tercera més per obtenir una setena; continua fins a la novena, onzena o tretzena. La taula mostra la construcció en C major. En menor natural, harmònica i melòdica ascendent els patrons canvien; per exemple, elevar G a G♯ en A menor harmònica transforma Em en E i G en G♯dim.",
       "Els acords diatònics són un punt de partida per construir progressions. En C major, Dm7–G7–Cmaj7 exemplifica predominant–dominant–tònica. Els acords no diatònics també són possibles.",
-      "Tria tonalitat, escala i complexitat. Prem un acord per explorar-lo i escolta la successió dels set graus. Les extensions provenen de l’escala; una novena pot ser menor (♭9), no sempre major."
+      "Tria la tonalitat, l’escala i la complexitat. Prem un acord per explorar-lo i escolta la successió dels set graus. Les extensions provenen de l’escala; una novena pot ser menor (♭9), no sempre major."
     ],
     "es": [
       "Armonizar una escala es construir un acorde sobre cada grado utilizando solo notas de la escala. Estos acordes son diatónicos. El grado indica la posición de la fundamental, no necesariamente su función.",
@@ -64,9 +64,9 @@ const structuredHelp855={
   "scale": {
     "ca": [
       "Una escala ordena notes segons un patró d’intervals a partir de la tònica.",
-      "Un to són dos semitons. Major: 2–2–1–2–2–2–1; menor natural: 2–1–2–2–1–2–2. L’escala menor harmònica eleva VII i la melòdica ascendent eleva VI i VII respecte de la natural.",
+      "Un to equival a dos semitons. Major: 2–2–1–2–2–2–1; menor natural: 2–1–2–2–1–2–2. L’escala menor harmònica eleva VII i la melòdica ascendent eleva VI i VII respecte de la natural.",
       "C major i A menor natural comparteixen notes però tenen tòniques diferents. L’escala d’A menor harmònica té G♯; la melòdica ascendent també F♯.",
-      "Serveix per orientar melodies, harmonització i improvisació.",
+      "Serveix per orientar les melodies, l’harmonització i la improvisació.",
       "Selecciona l’escala i la tònica; visualitza les notes al mànec i escolta-les."
     ],
     "es": [
@@ -97,7 +97,7 @@ const structuredHelp855={
       "La tercera major té 4 semitons i la menor 3; la quinta justa en té 7. La setena major en té 11 i la menor 10.",
       "C = C–E–G; Cm = C–E♭–G; C7 = C–E–G–B♭; Cmaj7 = C–E–G–B.",
       "Canviar un interval modifica el caràcter i sovint la funció. La fonamental no ha de ser la nota més greu.",
-      "Tria fonamental i tipus o modifica els intervals. Consulta Teoria per veure les distàncies."
+      "Tria la fonamental i el tipus d’acord o modifica els intervals. Consulta Teoria per veure les distàncies."
     ],
     "es": [
       "Un acorde se define por su fundamental y sus intervalos.",
@@ -315,11 +315,17 @@ function structuredContent855(title,txt,rich){
  const h=structuredHead855[l],sections=structuredHelp855[key][l];
  const noteNames=['C','D','E','F','G','A','B'];
  let example='';
+ if(key==='scale'){
+ const patterns=[[2,2,1,2,2,2,1],[2,1,2,2,1,2,2],[2,1,2,2,1,3,1],[2,1,2,2,2,2,1]];
+ const examples=['C D E F G A B C','A B C D E F G A','A B C D E F G♯ A','A B C D E F♯ G♯ A'];
+ const labels={ca:['Tons i semitons','T = to (2 semitons), S = semitò, 3S = tres semitons.'],es:['Tonos y semitonos','T = tono (2 semitonos), S = semitono, 3S = tres semitonos.'],en:['Tones and semitones','T = whole tone (2 semitones), S = semitone, 3S = three semitones.'],fr:['Tons et demi-tons','T = ton (2 demi-tons), S = demi-ton, 3S = trois demi-tons.']}[l];
+ example=table([h[9],h[6],labels[0]],Object.keys(scales).map((k,i)=>[d[k],examples[i],patterns[i].map(n=>n===2?'T':n===1?'S':'3S').join(' – ')]))+'<p>'+labels[1]+'</p>';
+ }
  if(key==='harmony'){
  const romans=['I','II','III','IV','V','VI','VII'];
  const tri=['C','Dm','Em','F','G','Am','Bdim'],sev=['Cmaj7','Dm7','Em7','Fmaj7','G7','Am7','Bm7♭5'];
  example=table([h[5],h[6],h[7],h[8]],romans.map((r,i)=>[r,[0,2,4,6].map(j=>noteNames[(i+j)%7]).join('–'),tri[i],sev[i]]));
  example+=table([h[9],...romans],[[d.major+' · '+noteNames[0],'C','Dm','Em','F','G','Am','Bdim'],[d.natural+' · '+noteNames[5],'Am','Bdim','C','Dm','Em','F','G'],[d.harmonic+' · '+noteNames[5],'Am','Bdim','Caug','Dm','E','F','G♯dim'],[d.melodic+' · '+noteNames[5],'Am','Bm','Caug','D','E','F♯dim','G♯dim']]);
  }
- return '<div class="structured-help855">'+sections.map((s,i)=>'<h3>'+h[i]+'</h3><p>'+s+'</p>'+(i===2?example:'')).join('')+(rich?txt:'')+'</div>';
+ return '<div class="structured-help855">'+sections.map((s,i)=>'<h3>'+h[i]+'</h3>'+((i===1&&s.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ü])/u).length>1)?'<ul>'+s.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ü])/u).map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+s+'</p>')+(i===2?example:'')).join('')+(rich?txt:'')+'</div>';
 }
