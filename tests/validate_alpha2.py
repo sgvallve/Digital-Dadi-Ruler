@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import os,json
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page(viewport={'width':320,'height':900});errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text());print('initial',errors,flush=True)
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page(viewport={'width':320,'height':900});errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text());print('initial',errors,flush=True)
  page.evaluate("showModule('progress');haMode=true;renderProgress()")
  results=page.evaluate('haExamples.map(([t,s,x])=>haAnalyse(haParse(x,8),t,s).flatMap(r=>r.events))');print(results,flush=True)
  for actual,expected in zip(results,[23,23,18,19,20,21,22,23,26,25,18,18]):assert expected in actual,(expected,actual)

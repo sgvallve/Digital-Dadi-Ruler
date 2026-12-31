@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import json,os
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(); errors=[];page.on('pageerror',lambda e: errors.append(str(e))); page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text()); checks=[]
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(); errors=[];page.on('pageerror',lambda e: errors.append(str(e))); page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text()); checks=[]
  for width in [320,1200]:
   page.set_viewport_size({'width':width,'height':900})
   for lng in ['ca','es','en','fr']:
@@ -20,7 +20,7 @@ with sync_playwright() as p:
      assert not page.locator('#homeIntro12').is_visible(),m
      assert not page.locator('#homeNotice12').is_visible(),m
     checks.append(dict(width=width,language=lng,dark=dark))
- assert json.loads(page.locator("script[type='application/ld+json']").text_content())["softwareVersion"]=="1.1.0"
+ assert json.loads(page.locator("script[type='application/ld+json']").text_content())["softwareVersion"]=="1.1.1"
  assert json.loads(page.locator("script[type='application/ld+json']").text_content())["license"]=="https://creativecommons.org/licenses/by-nc-sa/4.0/"
  assert page.locator("footer a[rel~=license]").is_visible()
  assert not errors,errors

@@ -8,7 +8,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':320,'height':900}); errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
-    page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text())
+    page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text())
     cases=[('C','major','| Dm7 | G7 |',60),('C','major','| Dm7 | Db7 | Cmaj7 |',61),('C','major','| Fm | C |',62),('C','major','| Csus4 | C |',63),('C','major','| Csus2 | C |',63),('C','major','| G7 | Am |',64),('C','major','| E7 | Cmaj7 |',65),('C','major','| C/E | C |',66),('C','major','| A7 | C |',67),('C','major','| A7 |',67),('C','major','| Fm7 | Bb7 | Cmaj7 |',68),('A','natural','| Bm7b5 | E7 | Am |',23),('C','major','| G7 | Cmaj7 | B7 | Emaj7 | Eb7 | Abmaj7 |',26)]
     neg=[('C','major','| Dm7 | — | G7 |',60),('C','major','| Dm7 | Gm7 |',60),('C','major','| F | C |',62),('C','major','| Csus4 | D |',63),('C','major','| G7 | Am |',65),('C','major','| C/G | C |',66),('C','major','| A7 | Dm |',67),('C','major','| Fm7 | Bbmaj7 | Cmaj7 |',68),('C','major','| Cmaj7 | Emaj7 | Abmaj7 |',26),('C','major','| G7 | Cmaj7 | — | B7 | Emaj7 | Eb7 | Abmaj7 |',26)]
     analyse='([t,s,x])=>haAnalyse(haParse(x,8),t,s)'

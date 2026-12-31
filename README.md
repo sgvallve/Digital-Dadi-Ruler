@@ -4,7 +4,7 @@
 
 **Interactive music theory and harmony for guitar.**
 
-Current release: **v1.1.0**.
+Current release: **v1.1.1**.
 
 **[Launch Digital Dadi Ruler](https://sgvallve.github.io/Digital-Dadi-Ruler/)** · [Download standalone HTML](https://github.com/sgvallve/Digital-Dadi-Ruler/releases/latest) · [Report an issue](https://github.com/sgvallve/Digital-Dadi-Ruler/issues)
 
@@ -19,7 +19,7 @@ Digital Dadi Ruler is an educational resource designed specifically for guitaris
 - **Chord progressions:** create, edit, play, transpose, import and export progressions; explore 35 predefined models, including blues and jazz; analyse degrees, harmonic families, candidate tonal centres, substitutions and reharmonization patterns. A linked harmonic guide covers 32 topics with worked examples, chord notes, reference degrees, chromatic/diatonic classification and audio comparisons.
 - **Interactive exercises:** 54 exercise types with automatically generated questions for music theory, fretboard knowledge and ear training. Configure topics, difficulty and question count, review answers and practise weak areas.
 
-The application supports alternative and custom guitar tunings, left-handed diagrams, light and dark themes, and Catalan, Spanish, English and French. Contextual help explains musical concepts and controls. It works entirely in the browser without external dependencies or persistent storage of user data.
+The application supports alternative and custom guitar tunings, left-handed diagrams, light and dark themes, and Catalan, Spanish, English and French. Contextual help explains musical concepts and controls. It works entirely in the browser without external dependencies or persistent storage of user data. Manual version checking requires internet access.
 
 ## Harmonic analysis
 
@@ -65,6 +65,6 @@ The resource is provided without warranty. Its source code is available under a 
 
 When served over HTTPS (for example, GitHub Pages), Digital Dadi Ruler can be installed as a Progressive Web App without an app store. On Android, open the site in Chrome and select **Install app** or **Add to Home screen** from the browser menu. On iPhone or iPad, open it in Safari, tap **Share**, then **Add to Home Screen**. An in-page installation button appears only when the browser supports the installation prompt. Instructions are available in all four languages.
 
-Wait for the offline-ready message before disconnecting. The service worker caches only the application HTML, JavaScript, CSS, manifest and installation icons. It excludes documentation, development and test scripts, screenshots and social images. User preferences, exercise results and progressions are not persistently stored. External references still need internet access. Offline access may be lost if the browser clears its cached site data. Updates are downloaded when online; close all application windows and reopen to activate a waiting update. Export any progression you want to keep before closing.
+Wait for the offline-ready message before disconnecting. The service worker caches only the application HTML, JavaScript, CSS, manifest, favicons and installation icons. It excludes documentation, development and test scripts, screenshots and social images. User preferences, exercise results and progressions are not persistently stored. External references still need internet access. Offline access may be lost if the browser clears its cached site data. Online navigation prefers the live page; offline navigation uses the complete cached release. Close all application windows and reopen to activate a waiting service worker. In Settings, **Check for a new version** compares the running version with the published version only on request. It does not install updates. If an older installation remains stale, unregister the app’s service worker or clear its site data and reopen online; clearing site data may also affect other applications on the same origin. Export any progression you want to keep before closing.
 
 For local PWA testing, run `python3 -m http.server 8000` in the project directory and open `http://localhost:8000/`. The standalone HTML remains independent of the PWA and needs no server.

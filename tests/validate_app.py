@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import os,json
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(viewport={'width':1200,'height':900}); errors=[];page.on('pageerror',lambda e: errors.append(str(e))); page.set_content((root/'Digital-Dadi-Ruler-v1.0.0-autonom.html').read_text()); checks=[]
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(viewport={'width':1200,'height':900}); errors=[];page.on('pageerror',lambda e: errors.append(str(e))); page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text()); checks=[]
  for width in [1200,320]:
   page.set_viewport_size({'width':width,'height':900})
   for lng in ['ca','es','en','fr']:

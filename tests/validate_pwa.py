@@ -18,7 +18,7 @@ try:
         page=ctx.new_page();errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto(url);page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=20000)
         page.wait_for_function("document.querySelector('#pwaStatus').textContent.includes('Disponible')")
-        manifest=page.evaluate("fetch('manifest.webmanifest').then(r=>r.json())")
+        manifest=page.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json())")
         assert manifest['display']=='standalone' and manifest['scope']=='./'
         for icon in manifest['icons']:
             assert page.evaluate('(src)=>fetch(src).then(r=>r.ok)',icon['src'])

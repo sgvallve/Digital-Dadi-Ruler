@@ -6,7 +6,7 @@ import os,json
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page(viewport={'width':320,'height':900});errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
- page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text())
+ page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text())
  count=0
  for lng in ['en','ca','es','fr']:
   page.evaluate('l=>{lang=l;translate();haOpenGuide()}',lng)

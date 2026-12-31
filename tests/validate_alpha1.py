@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import json,os
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(viewport={'width':320,'height':900}); errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.set_content((root/'Digital-Dadi-Ruler-v1.1.0-standalone.html').read_text());page.evaluate("showModule('chord')"); checks=0
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); page=b.new_page(viewport={'width':320,'height':900}); errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.set_content((root/'Digital-Dadi-Ruler-v1.1.1-standalone.html').read_text());page.evaluate("showModule('chord')"); checks=0
  for l in ['en','ca','es','fr']:
   page.evaluate('(l)=>{lang=l;translate();renderModules()}',l)
   for sc in ['major','natural','harmonic','melodic']:
